@@ -21,7 +21,7 @@ we shall not be defeated.
 
 FOLLOW THESE INSTRUCTIONS WHILE THE EXTENSION GETS APPROVED IN CHROME EXTENSION MARKETPLACE <3
 
-1. Go to my [project repo]() and download the folder
+1. Go to my [project repo](https://github.com/awangran/DontTakeMyMangos/) and click the **green code button**. At the last option you can download the zip file of the code.
 2. Chrome: open `chrome://extensions` in your chrome browser and turn on **Developer mode**
 3. Select **load unpacked** and select the folder called `extension` you just downloaded
 4. Open the extension icon from your toolbar
