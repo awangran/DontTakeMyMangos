@@ -1,11 +1,10 @@
 {
   "manifest_version": 3,
-  "name": "Manga Library Exporter (unofficial)",
+  "name": "DontTakeMyMangos!",
   "version": "0.1.0",
-  "description": "Export your Mangago shelves and lists to Excel or CSV, with optional cover art. Runs entirely in your browser.",
+  "description": "Export your mango library and lists to Excel or CSV, with optional cover art. Runs entirely in your browser.",
   "permissions": ["scripting", "storage", "unlimitedStorage", "downloads"],
   "host_permissions": ["https://www.mangago.me/*", "https://mangago.me/*", "https://*.mangapicgallery.com/*"],
   "background": { "service_worker": "background.js" },
-  "action": { "default_title": "Export my manga library" },
-  "icons": { "128": "icon128.png" }
+  "action": { "default_title": "Export my manga library" }
 }
