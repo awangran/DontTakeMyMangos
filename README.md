@@ -23,7 +23,7 @@ FOLLOW THESE INSTRUCTIONS WHILE THE EXTENSION GETS APPROVED IN CHROME EXTENSION 
 
 1. Go to my [project repo](https://github.com/awangran/DontTakeMyMangos/) (the page you are reading rn) and click the **green code button**. At the last option you can download the zip file of the code.
 2. Chrome: open `chrome://extensions` in your chrome browser and turn on **Developer mode**
-3. Select **load unpacked** and select the folder called `extension` you just downloaded
+3. Select **load unpacked** and select the folder called `extension` in the folder you just downloaded
 4. Open the extension icon from your toolbar
 5. Now you can follow the regular use instructions >w< !
 
