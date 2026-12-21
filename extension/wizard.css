@@ -1,0 +1,30 @@
+:root { color-scheme: dark; --accent: #ff00fb; }
+body { font: 15px/1.5 "Merriweather", serif; margin: 0; padding: 24px 16px; background-color: black;}
+main { max-width: 640px; margin: 0 auto; }
+h1 { margin: 0; font-size: 50px; color: #00eeff;}
+h2 { font-size: 25px; margin: 0 0 8px; }
+p {font-size: 20px; }
+
+#title{
+    text-align: center;
+}
+
+.lol{
+    font-style: italic;
+}
+
+.lool{
+    font-style: italic;
+    color: #00eeff;
+}
+
+section { border-top: 1px solid rgba(0, 0, 0, 0.267); padding: 18px 0; }
+.hint { opacity: .7; font-size: 18px; margin: 4px 0 10px; }
+.row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-bottom: 8px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 4px 12px; }
+.all { display: block; font-weight: 600; margin-bottom: 8px; }
+input[type=text] { font: inherit; padding: 8px 10px; flex: 1; min-width: 180px; }
+button { font: inherit; padding: 8px 20px; border: 0; border-radius: 6px; background: var(--accent); color: #fff; cursor: pointer; }
+button.secondary { background: #777; }
+button:disabled { opacity: .5; cursor: default; }
+progress { width: 100%; accent-color: var(--accent); }

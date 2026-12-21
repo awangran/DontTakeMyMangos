@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manga Library Exporter</title>
+<link rel="stylesheet" href="wizard.css">
+</head>
+<body>
+<main>
+  <div id="title">
+  <h1>DontTakeMyMangos!</h1>
+  <p class="hint">In the midst of turbulent times… we must grow stronger together…</p>
+  
+  <p class="lol">Ahoy! Sailors of the seven seas, <br>
+sommeliers of the finest wines, <br>
+constellations dining on stories, <br>
+hunters of unknown dungeons,<br>
+villains of Northern lands…</p>
+
+<p class="lol">
+  As a fellow of yours, I am quite agitated about the unstable future that awaits our homeland. In an attempt of saving the last bits of years of adventures through these lands, I have created this tool so it all gets recorded in each of our own inventories. 
+  As their names shall never be forgotten.
+</p>
+
+<p class="lol">And thus… even if the apocalypse descends over us, </p>
+
+<p class="lool">we shall not be defeated.  </p>
+<p class="lol hint"> — A fellow yaoi enjoyer  </p>
+</div>
+
+<section>
+  <h2 style="color: deeppink;">HOW TO USE</h2>
+  <p> FOLLOW THESE INSTRUCTIONS WHILE THE EXTENSION GETS APPROVED IN CHROME EXTENSION MARKETPLACE <3</p>
+
+  <ol style="">
+    <li>
+      Go to my <a href="" target="_blank">project repo</a> and download the folder
+    </li>
+    <li>Go to chrome://extensions in your chrome browser and turn on developer mode</li>
+    <li>Select <b>load unpacked</b> and select the folder called "extension" you just downloaded</li>
+    <li>Open the extension from your toolbar</li>
+    <li>Now you can follow the regular use instructions >w< !</li>
+  </ol>
+</section>
+
+<section>
+  <h2 style="color:greenyellow;">INSTRUCTIONS: How to save your library</h2>
+
+  <ol>
+    <li>Look for your account id number in the browser link when you go to your profile</li>
+    <li>Enter your account number and wait for it to look for your lists (if they got renamed, best to rename them to different names)</li>
+    <li>Select the lists you want to export. If they are too big, best to download not all at the same time in case the download gets interrupted</li>
+    <li>Select the data from those mangas you want to save in your sheet</li>
+    <li>Select the download format and if you want to save the manga cover images</li>
+    <li>Wait till you get the zip file. It might take a while if you have lots of stuff.</li>
+  </ol>
+</section>
+
+<h2 style="color: aqua;">Author Notes</h2>
+<p>The code for the extension is open source and safe you can check it out in my GitHub and star if it helps u ⚞^◕⩊◕^⚟!
+</p>
+<p>If you get any errors or want to contribute to the code, you are free to open a PR in the repository, or leave an issue open so I can look over it.
+</p>
+<p>Only tested in Chrome. I made this 3am bc of the probe list qn2 issue and i got scared smt might happen soon lol *farts cutely*</p>
+<p>Sometimes it might take longer if you are downloading a lot as in to not overwork the site</p>
+<p>I already saved all my library ⸜(｡˃ ᵕ ˂ )⸝♡ hope it works for yall</p>
+
+
+<h2 style="color: aquamarine;">Happy saving!</h2>
+  <section id="s1">
+    <h2>1. Your account</h2>
+    <p class="hint">Open your profile on the site. The number in the address (…/home/people/<b>1234567</b>/…) is your account number. Pasting the whole address works too maybe.</p>
+    <div class="row"><input id="account" type="text" placeholder="1234567" autocomplete="off"><button id="find">Continue</button></div>
+  </section>
+
+  <section id="s2" hidden>
+    <h2>2. What to export</h2>
+    <label class="all"><input type="checkbox" data-all="sources" checked> Select all</label>
+    <div id="sources" class="grid"></div>
+  </section>
+
+  <section id="s3" hidden>
+    <h2>3. Columns</h2>
+    <p class="hint">Title, shelf and link are always included. Columns marked ● need each manga's own page, which takes much longer. Your rating, date, tags and comment come from your shelves; for lists, the shelves are searched too, and titles not on a shelf stay blank.</p>
+    <label class="all"><input type="checkbox" data-all="fields"> Select all</label>
+    <div id="fields" class="grid"></div>
+  </section>
+
+  <section id="s4" hidden>
+    <h2>4. Download</h2>
+    <div class="row">
+      <label><input type="radio" name="format" value="xlsx" checked> Excel (.xlsx)</label>
+      <label><input type="radio" name="format" value="csv"> CSV</label>
+    </div>
+    <label><input type="checkbox" id="covers"> Also save cover art (a <b>covers</b> folder, file names match the sheet; you get one .zip)</label>
+    <p class="hint" id="estimate"></p>
+    <div class="row"><button id="start">Export</button><button id="stop" class="secondary" hidden>Pause</button></div>
+  </section>
+
+  <p id="status" role="status"></p>
+  <progress id="bar" max="1" value="0" hidden></progress>
+</main>
+<script src="parse.js"></script>
+<script src="export.js"></script>
+<script src="wizard.js"></script>
+</body>
+</html>
