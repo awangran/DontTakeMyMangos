@@ -1,9 +1,9 @@
 const SHELVES = [["1", "Want to read"], ["2", "Reading"], ["3", "Already read"]];
 // [key, label, needs the manga's own page, checked by default]
 const FIELDS = [
-  ["my_rating", "My rating (stars)", false, true], ["date_marked", "Date marked", false, true],
-  ["my_tags", "My tags", false, true], ["my_comment", "My comment / review", false, true],
-  ["status", "Ongoing / Complete", false, true], ["authors", "Authors", false, true],
+  ["my_rating", "My rating (stars)", false, false], ["date_marked", "Date marked", false, false],
+  ["my_tags", "My tags", false, false], ["my_comment", "My comment / review", false, false],
+  ["status", "Ongoing / Complete", false, false], ["authors", "Authors", false, false],
   ["year", "Release year", false, false], ["genres", "Genres", true, false],
   ["alt_titles", "Alternative titles", true, false], ["summary", "Description", true, false],
   ["site_rating", "Site rating (out of 10)", true, false], ["votes", "Number of votes", true, false],
@@ -202,12 +202,13 @@ async function run(sources, fields, format, wantCovers) {
   // List pages don't show your rating, date, tags or comment; only your shelves do.
   // So look up list titles there too (this fills columns, it never adds rows).
   const personal = ["my_rating", "date_marked", "my_tags", "my_comment"];
+  const wanted = fields.filter(f => personal.includes(f[0])).map(f => f[1]).join(", ");
   const missing = new Set([...manga].filter(([, m]) => !m.shelf).map(([slug]) => slug));
   if (missing.size && fields.some(f => personal.includes(f[0]))) {
     const picked = sources.map(b => b.value);
     for (const [id, name] of SHELVES.filter(s => !picked.includes("shelf:" + s[0]))) {
       for (let page = 1, pages = 1; page <= pages && missing.size; page++) {
-        say(`Looking for your ratings and notes on ${name}, page ${page}${pages > 1 ? " of " + pages : ""}…`);
+        say(`Looking up "${wanted}" on ${name}, page ${page}${pages > 1 ? " of " + pages : ""}…`);
         const path = `/home/people/${account}/manga/${id}/?page=${page}`;
         const result = await cached("p:" + path, 24, async () => {
           const doc = await getDoc(path);
